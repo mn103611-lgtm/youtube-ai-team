@@ -1,0 +1,35 @@
+name: Validate Worker source
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "sync/**"]
+
+jobs:
+  syntax-and-ui-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Worker JavaScript syntax
+        run: node --check worker.js
+      - name: Check required UI and API features
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const source = readFileSync('worker.js', 'utf8');
+          const required = [
+            '#111827', '#1F2937', '#22D3EE', '#8B5CF6', '#F97316', '#F8FAFC',
+            'id="quickStartCreate"', 'quickStartTopic', '/api/content/generate',
+            '/api/seo/draft', '/api/planning', '/api/projects', '/api/meeting'
+          ];
+          const missing = required.filter((item) => !source.includes(item));
+          if (missing.length) {
+            console.error('Missing required source markers:', missing.join(', '));
+            process.exit(1);
+          }
+          console.log('Worker syntax and required UI/API markers passed.');
+          NODE
