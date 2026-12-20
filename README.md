@@ -25,7 +25,8 @@ A Bengali-first creator workspace for planning and preparing YouTube Shorts and 
 - Generated scripts are saved as Video Projects.
 - Script workbench includes Copy, Download TXT, Download SRT, and a browser-native Bangla voice preview.
 - Project cards include Open script and Download TXT actions.
-- SEO basics: title, description, canonical URL, JSON-LD, robots.txt, sitemap.xml, and Open Graph preview image.
+- SEO basics: title, description, canonical URL, JSON-LD, robots.txt, sitemap.xml, and Open Graph preview image. The live SEO audit passed 14/14 checks.
+- Google sign-in now discovers the channels owned by the signed-in Google account and lets the user explicitly select the working channel. The selected channel is verified against YouTube before D1 is updated.
 
 ## Architecture
 
@@ -40,9 +41,8 @@ Production source is `worker.js`. Before future changes, back up the live Worker
 
 - Studio-quality Bangla MP3 narration provider integration.
 - External scene generation and a real timeline renderer for MP4 export.
-- Direct YouTube upload and scheduled publishing.
-- Google OAuth upload scope / server-side publishing authorization.
-- Confirming and selecting the intended replacement YouTube channel. The current database selection remains GOLPOGHURNI.
+- Direct YouTube upload and scheduled publishing; the current Google sign-in uses YouTube read access, not upload scope.
+- User authorization and selection of the intended MD10 channel. Until that happens, the current selected channel remains GOLPOGHURNI.
 - RealtimeKit server credential for actual live multi-party video/audio meetings.
 - YouTube Analytics feed.
 
