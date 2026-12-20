@@ -1,0 +1,48 @@
+name: Validate YouTube AI Team Worker
+
+on:
+  push:
+    branches:
+      - main
+      - "recovery/**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check Worker module syntax
+        run: node --check --input-type=module < worker.js
+      - name: Check required app routes and page
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const source = readFileSync('worker.js', 'utf8');
+          const required = [
+            '<!doctype html>',
+            '/api/health',
+            '/api/assistants',
+            '/api/projects',
+            '/api/content/generate',
+            '/api/seo/draft',
+            '/api/auth/google',
+            '/api/auth/session',
+            'export default'
+          ];
+          const missing = required.filter(item => !source.includes(item));
+          if (source.includes('--- TRUNCATED ---')) {
+            console.error('Incomplete source marker found.');
+            process.exit(1);
+          }
+          if (missing.length) {
+            console.error('Missing required app features:', missing.join(', '));
+            process.exit(1);
+          }
+          console.log('Worker source integrity checks passed.');
+          NODE
