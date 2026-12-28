@@ -64,3 +64,15 @@ The browser-native voice preview is not an MP3 generator. The current script wor
 - Do not trigger publishing or external account changes without explicit approval.
 - Do not deploy a new Worker version until the preview and browser checks pass.
 - Never claim a provider integration is active until an end-to-end test succeeds.
+
+## Public website and visitor onboarding — 2026-12-28
+
+- Added a visitor-first public marketing page at the production root. Visitors can explore features, the seven assistant roles, sample workflow illustrations, the four-step onboarding process, and FAQs before creating an account.
+- Added four clearly labelled demo illustrations (script/storyboard, thumbnail concept, scene timeline, SEO dashboard). These are illustrative examples, not real channel performance or published-video claims.
+- Added public three-dot navigation and a separate authenticated-workspace three-dot menu. Workspace menu routes to Overview, AI Team, Meeting Room, Content Studio, Projects, SEO and Settings, plus public site and sign-out.
+- The authenticated workspace is hidden until an existing Google OAuth session is verified. The public sign-in CTA invokes the existing Google consent/channel-selection flow; it does not create a local password or bypass Google approval.
+- Expanded selectable workspace themes from 8 to 11 (including Sunset Coral, Mint Fresh and Cobalt Blue); Clean Light is the default.
+- Corrected malformed Google settings card markup.
+- Current limitation: Google OAuth still needs the production origin added to the existing OAuth client's Authorized JavaScript origins. Until the owner completes that one-time setup, sign-up/sign-in cannot be confirmed end-to-end.
+- Public website/API was live-checked after deployment: homepage HTTP 200; /api/health HTTP 200 with D1 connected and 7 assistants; /api/assistants HTTP 200 with 7 roles; /api/integrations HTTP 200 with 8 provider-status rows. Mobile HTML/sections were checked at a mobile viewport; full interactive mobile-browser QA could not run because the Browser Use service had insufficient credits.
+- Workspace features still pending: direct YouTube upload/scheduling and Analytics, MP4 rendering/voice provider, RealtimeKit server credential and email sender.
