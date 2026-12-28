@@ -26,7 +26,16 @@ A Bengali-first creator workspace for planning and preparing YouTube Shorts and 
 - Script workbench includes Copy, Download TXT, Download SRT, and a browser-native Bangla voice preview.
 - Project cards include Open script and Download TXT actions.
 - SEO basics: title, description, canonical URL, JSON-LD, robots.txt, sitemap.xml, and Open Graph preview image. The live SEO audit passed 14/14 checks.
-- Google sign-in now discovers the channels owned by the signed-in Google account and lets the user explicitly select the working channel. The selected channel is verified against YouTube before D1 is updated.
+- Google sign-in and YouTube channel-selection code is present, but the live Google consent popup currently fails with `Error 401: invalid_client` / `no registered origin`. The backend channel-discovery POST route is deployed and smoke-tested; a real Google token is still needed for the end-to-end test.
+
+## Current authentication and email status — 2026-12-28
+
+- Production origin: `https://youtube-ai-team-api.mn103611.workers.dev`.
+- Google OAuth client ID is present in the app, but Google currently rejects the popup with `invalid_client: no registered origin`.
+- Add the production origin above to the OAuth 2.0 Client's **Authorized JavaScript origins** in Google Cloud Console. Do not add a redirect URI for the GIS popup/token flow unless the client configuration specifically requires it. After saving, retry the Google connect button and complete an end-to-end test with the account owner.
+- The backend `POST /api/auth/channels` route was added to the POST allowlist in Worker Version 40. Smoke test: empty POST returns 400 `Google access token required` (expected, proves the route is reachable); GET returns 405 (expected). `/api/health` returns 200; `/api/auth/session` returns 401 until a real Google login is completed.
+- Email/password login, password reset, verification email, and outbound email are **not implemented**. No email-sending provider, sending domain, or verified sender is configured. Do not collect passwords or invent a local-only email login. Choose a domain and mail provider before implementing this.
+- The separate Cloudflare Pages project is not the documented production entry point; keep the Worker URL canonical until a Pages-to-GitHub deployment is intentionally configured and verified.
 
 ## Architecture
 
