@@ -425,6 +425,7 @@ body>.app>.app{display:grid!important;grid-template-columns:252px minmax(0,1fr)!
 @media(max-width:760px){body>.app>.app{display:block!important}}
 
 /* Public marketing site + gated workspace */
+#introSplash{display:none!important}
 #publicSite{min-height:100vh;background:#f7f7fc;color:#17213b;font-family:Inter,system-ui,-apple-system,sans-serif;overflow:hidden}
 #publicSite *{box-sizing:border-box}
 #publicSite a{color:inherit;text-decoration:none}
